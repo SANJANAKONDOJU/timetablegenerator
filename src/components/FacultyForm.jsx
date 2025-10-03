@@ -1,14 +1,19 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { AdminDataContext } from "../context/AdminDataContext";
 
 export default function FacultyForm() {
   const [faculty, setFaculty] = useState({ name: "", email: "", dept: "" });
+  const { addFaculty } = useContext(AdminDataContext); // get addFaculty from context
 
-  const handleChange = (e) => setFaculty({ ...faculty, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    setFaculty({ ...faculty, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    addFaculty(faculty); // store data in context
     console.log("Faculty Added:", faculty);
-    setFaculty({ name: "", email: "", dept: "" });
+    setFaculty({ name: "", email: "", dept: "" }); // reset form
   };
 
   return (
@@ -42,7 +47,10 @@ export default function FacultyForm() {
           className="w-full border rounded-lg p-2"
           required
         />
-        <button type="submit" className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">
+        <button
+          type="submit"
+          className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700"
+        >
           Add Faculty
         </button>
       </form>

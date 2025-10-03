@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import CourseForm from "../../components/CourseForm";
 import FacultyForm from "../../components/FacultyForm";
 import RoomForm from "../../components/RoomForm";
+import TimetableGrid from "../../components/TimeTableGrid";
+import { AdminDataContext } from "../../context/AdminDataContext";
 
 export default function AdminDashboard() {
   const [page, setPage] = useState("courses");
+  const { courses, faculty, rooms } = useContext(AdminDataContext);
 
   return (
     <div className="flex h-screen">
@@ -22,13 +25,32 @@ export default function AdminDashboard() {
         {page === "courses" && <CourseForm />}
         {page === "faculty" && <FacultyForm />}
         {page === "rooms" && <RoomForm />}
+
         {page === "timetable" && (
-          <div className="text-center mt-20">
+          <div className="text-center mt-10">
             <h1 className="text-2xl font-bold mb-4">Generate Timetable</h1>
-            <button className="bg-green-600 text-white py-2 px-6 rounded-lg hover:bg-green-700">
+            <button
+              className="bg-green-600 text-white py-2 px-6 rounded-lg hover:bg-green-700 mb-4"
+              onClick={() => {
+                console.log("Courses:", courses);
+                console.log("Faculty:", faculty);
+                console.log("Rooms:", rooms);
+                alert("Check console for all data!");
+              }}
+            >
               Generate
             </button>
-            <p className="mt-4 text-gray-600">This will later generate the timetable based on added courses, faculty, and rooms.</p>
+
+            <div className="mt-6">
+              <TimetableGrid />
+            </div>
+
+            <div className="mt-6 text-left max-w-xl mx-auto bg-white p-4 rounded-lg shadow-md">
+              <h2 className="text-lg font-bold mb-2">Summary of Added Data:</h2>
+              <p><strong>Courses:</strong> {courses.length}</p>
+              <p><strong>Faculty:</strong> {faculty.length}</p>
+              <p><strong>Rooms:</strong> {rooms.length}</p>
+            </div>
           </div>
         )}
       </div>

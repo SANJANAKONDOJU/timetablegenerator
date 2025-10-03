@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { AdminDataContext } from "../context/AdminDataContext";
 
 export default function RoomForm() {
   const [room, setRoom] = useState({ number: "", type: "Classroom", capacity: "" });
+  const { addRoom } = useContext(AdminDataContext); // get addRoom from context
 
   const handleChange = (e) => {
     setRoom({ ...room, [e.target.name]: e.target.value });
@@ -9,8 +11,9 @@ export default function RoomForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    addRoom(room); // store data in context
     console.log("Room Added:", room);
-    setRoom({ number: "", type: "Classroom", capacity: "" });
+    setRoom({ number: "", type: "Classroom", capacity: "" }); // reset form
   };
 
   return (
@@ -26,7 +29,6 @@ export default function RoomForm() {
           className="w-full border rounded-lg p-2"
           required
         />
-
         <select
           name="type"
           value={room.type}
@@ -37,7 +39,6 @@ export default function RoomForm() {
           <option value="Lab">Lab</option>
           <option value="Seminar Hall">Seminar Hall</option>
         </select>
-
         <input
           type="number"
           name="capacity"
@@ -47,7 +48,6 @@ export default function RoomForm() {
           className="w-full border rounded-lg p-2"
           required
         />
-
         <button
           type="submit"
           className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700"
